@@ -2,16 +2,22 @@
 pipeline {
     agent any
 
-    tools {
-        jdk 'JDK21'
-        maven 'Maven'
+    environment {
+        JAVA_HOME = 'C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.12.101-hotspot'
+        PATH = "${JAVA_HOME}\\bin;${env.PATH}"
     }
 
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main',
-                    url: 'https://github.com/Doregowda107/automated-application-build-deployment.git'
+                echo 'Source code checked out from GitHub'
+            }
+        }
+
+        stage('Verify Java') {
+            steps {
+                bat 'echo %JAVA_HOME%'
+                bat 'java -version'
             }
         }
 
