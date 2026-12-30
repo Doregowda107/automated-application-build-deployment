@@ -5,6 +5,8 @@ pipeline {
     environment {
         JAVA_HOME = 'C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.12.101-hotspot'
         PATH = "${JAVA_HOME}\\bin;${env.PATH}"
+        TZ = 'Asia/Kolkata'
+        JAVA_TOOL_OPTIONS = '-Duser.timezone=Asia/Kolkata
         IMAGE_NAME = 'automated-petclinic'
         DB_CONTAINER = 'petclinic-db'
         APP_CONTAINER = 'petclinic-app'
